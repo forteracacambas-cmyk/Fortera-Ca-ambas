@@ -9,6 +9,7 @@ interface SeoHeadProps {
   path: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown>;
+  telephone?: string;
 }
 
 export const SeoHead: React.FC<SeoHeadProps> = ({
@@ -17,6 +18,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   path,
   type = 'website',
   jsonLd,
+  telephone = '+55-11-95759-6840',
 }) => {
   // The same metadata source is used by SSR and client-side navigation.
   const route = getRouteMeta(path);
@@ -55,7 +57,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       document.querySelector('meta[property="og:image"]')?.remove();
       document.querySelector('meta[name="twitter:image"]')?.remove();
     }
-    setMetaTag('meta[name="robots"]', 'content', route ? 'index, follow, max-image-preview:large' : 'noindex, follow');
+    const robotsContent = route ? (route.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large') : 'noindex, follow';
+    setMetaTag('meta[name="robots"]', 'content', robotsContent);
 
     // Canonical link
     let canonicalLink = document.querySelector('link[rel="canonical"]');
@@ -82,7 +85,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     legalName: SITE_CONFIG.legalName,
     taxID: SITE_CONFIG.cnpj,
     email: SITE_CONFIG.email,
-    telephone: '+55-11-95759-6840',
+    telephone,
     description: SITE_CONFIG.subtitle,
     logo: SITE_CONFIG.logo,
     areaServed: { '@type': 'Country', name: 'Brasil' },

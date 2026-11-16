@@ -54,7 +54,7 @@ export function getPageImages(path: string): string[] {
   if (service) return [service.image.src];
   const guide = PRACTICAL_GUIDES.find(item => route === `/guias/${item.slug}/`);
   if (guide) return [guide.image.src];
-  if (route === '/') return [SITE_IMAGES.hero.src, ...SIZE_CAPACITIES.map(size => dumpsterSizeImage(size).src), SITE_IMAGES.delivery.src];
+  if (route === '/' || route === '/alugar/') return [SITE_IMAGES.hero.src, ...SIZE_CAPACITIES.map(size => dumpsterSizeImage(size).src), SITE_IMAGES.delivery.src];
   if (route === '/como-funciona/') return [SITE_IMAGES.delivery.src];
   if (route === '/tamanhos-de-cacamba/') return SIZE_CAPACITIES.map(size => dumpsterSizeImage(size).src);
   if (route === '/servicos/') return [...new Set(SERVICES_DATA.map(item => item.image.src))];
@@ -63,7 +63,11 @@ export function getPageImages(path: string): string[] {
 }
 
 export function getImageHeadTags(path: string, indexable: boolean): string {
-  const image = indexable ? getPageImages(path)[0] : undefined;
+  const route = path === '/' ? '/' : path.split('?')[0].replace(/\/$/, '') + '/';
+  const isAdsLanding = route === '/alugar/';
+  const effectiveIndexable = indexable && !isAdsLanding;
+  const image = (indexable || isAdsLanding) ? getPageImages(path)[0] : undefined;
   const absolute = image ? new URL(image, 'https://forteracacambas.com').href : undefined;
-  return '<meta name="robots" content="' + (indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow') + '"/>' + (absolute ? '<meta property="og:image" content="'+absolute+'"/><meta name="twitter:image" content="'+absolute+'"/>' : '');
+  const robots = effectiveIndexable ? 'index, follow, max-image-preview:large' : isAdsLanding ? 'noindex, nofollow' : 'noindex, follow';
+  return '<meta name="robots" content="' + robots + '"/>' + (absolute ? '<meta property="og:image" content="'+absolute+'"/><meta name="twitter:image" content="'+absolute+'"/>' : '');
 }

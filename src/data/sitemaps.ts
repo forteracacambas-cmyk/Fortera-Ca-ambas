@@ -17,7 +17,7 @@ import { SERVICE_AREAS } from './serviceAreas';
 
 const escapeXml = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const origin = SITE_CONFIG.siteUrl.replace(/\/$/, '');
-const routes = [...new Map(getAllRoutes().map(route => [route.path, route])).values()];
+const routes = [...new Map(getAllRoutes().map(route => [route.path, route])).values()].filter(route => !route.noindex);
 const header = '<?xml version="1.0" encoding="UTF-8"?>';
 const files = ['principal', ...NATIONAL_STATES.map(state => state.uf.toLowerCase())];
 const saoPauloUpdatedPaths = new Set(['/aluguel-de-cacamba/sp/', ...Object.keys(SAO_PAULO_LOCALITIES).filter(slug => !SAO_PAULO_PRESERVED.has(slug)).map(slug => '/aluguel-de-cacamba/sp/' + slug + '/')]);

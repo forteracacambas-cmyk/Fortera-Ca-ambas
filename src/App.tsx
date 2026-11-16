@@ -13,6 +13,7 @@ import { LocalSeoPage } from './pages/LocalSeoPage';
 import { LOCAL_SEO_PAGES } from './data/campinasLocalPages';
 import { ContactRouting } from './components/ContactRouting';
 import { ContactPcPage } from './pages/ContactPcPage';
+import { AlugarAdsPage } from './pages/AlugarAdsPage';
 import { AnalyticsConsent } from './components/AnalyticsConsent';
 import { RentalLandingPage } from './pages/RentalLandingPage';
 import { RENTAL_LANDINGS } from './data/rentalLandingPages';
@@ -219,6 +220,7 @@ export default function App({ initialUrl }: AppProps) {
   };
 
   if (normalizedPath === '/contatopc/') return <><ContactPcPage/><ContactRouting currentUrl={currentUrl}/><AnalyticsConsent currentUrl={currentUrl}/></>;
+  if (normalizedPath === '/alugar/') return <><AlugarAdsPage/><ContactRouting currentUrl={currentUrl}/><AnalyticsConsent currentUrl={currentUrl}/></>;
 
   return (
     <div className="flex flex-col min-h-screen text-[#10263D] bg-white pb-14 md:pb-0">

@@ -25,6 +25,7 @@ export interface RouteMeta {
   description: string;
   changefreq: 'daily' | 'weekly' | 'monthly';
   priority: number;
+  noindex?: boolean;
 }
 
 export function getAllRoutes(): RouteMeta[] {
@@ -35,6 +36,14 @@ export function getAllRoutes(): RouteMeta[] {
       description: 'Aluguel e locação de caçambas de entulho para obras e reformas no Brasil. Fale com a Fortera, escolha tamanho e prazo e peça orçamento pelo WhatsApp.',
       changefreq: 'weekly',
       priority: 1.0,
+    },
+    {
+      path: '/alugar/',
+      title: 'Alugar Caçamba de Entulho | Locação de Caçamba Fortera',
+      description: 'Alugar caçamba de entulho para obras, reformas e demolições. Locação de caçamba estacionária de 3, 4, 5, 7 e 10 m³ com orçamento direto pelo WhatsApp.',
+      changefreq: 'weekly',
+      priority: 0.9,
+      noindex: true,
     },
     {
       path: '/atendimento/',

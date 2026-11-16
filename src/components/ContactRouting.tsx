@@ -9,9 +9,15 @@ export const contactDestination = (mobile: boolean, href: string) => mobile ? (/
 export function ContactRouting({ currentUrl }: { currentUrl: string }) {
   useEffect(() => {
     const mobile = isMobileContact(navigator.userAgent, navigator.maxTouchPoints);
+    const isDirectPage = /^\/alugar\/?(?:[?#]|$)/.test(currentUrl.split('?')[0]);
     document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(link => {
       const href = link.getAttribute('href') || '';
       if (!isContactHref(href)) return;
+      if (isDirectPage || link.dataset.directWhatsapp === 'true') {
+        link.dataset.contactIntent = 'true';
+        link.dataset.directWhatsapp = 'true';
+        return;
+      }
       link.dataset.contactIntent = 'true';
       link.href = contactDestination(mobile, href);
       if (!mobile) link.removeAttribute('target');
@@ -20,7 +26,8 @@ export function ContactRouting({ currentUrl }: { currentUrl: string }) {
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a') : null;
       if (!link || ![0, 1].includes(event.button)) return;
       const source: ContactSource = link.closest('[data-contact-source="floating"]') ? 'floating' : link.closest('[data-contact-source="mobile"]') ? 'mobile' : link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'content';
-      if (link.dataset.contactIntent === 'true' || isContactHref(link.getAttribute('href') || '')) trackContactIntent(mobile ? 'whatsapp_click' : 'contactpc_click', source);
+      const isDirect = isDirectPage || link.dataset.directWhatsapp === 'true';
+      if (link.dataset.contactIntent === 'true' || isContactHref(link.getAttribute('href') || '')) trackContactIntent(mobile || isDirect ? 'whatsapp_click' : 'contactpc_click', source);
       else if (link.href.startsWith('tel:')) trackContactIntent('contact_phone_click', source);
     };
     document.addEventListener('click', onClick, true);
