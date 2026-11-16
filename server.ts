@@ -67,7 +67,7 @@ async function createServer() {
       const [pathname] = url.split('?');
       const routeMeta = getRouteMeta(pathname);
       const is404 = !routeMeta;
-      if (routeMeta && pathname !== routeMeta.path) { res.redirect(301, routeMeta.path + (url.includes('?') ? '?' + url.split('?')[1] : '')); return; }
+      if (routeMeta && pathname !== routeMeta.path && routeMeta.path !== '/alugar/') { res.redirect(301, routeMeta.path + (url.includes('?') ? '?' + url.split('?')[1] : '')); return; }
 
       // Lê o template base do index.html
       let template: string;

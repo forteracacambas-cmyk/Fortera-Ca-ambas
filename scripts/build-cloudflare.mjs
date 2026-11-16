@@ -22,7 +22,7 @@ if(url.pathname.startsWith('/assets/')||/\\.[a-z0-9]+$/i.test(url.pathname)&&!['
 if(url.pathname==='/robots.txt')return new Response('User-agent: *\\nAllow: /\\nSitemap: '+origin+'/sitemap.xml\\n',{headers:{'content-type':'text/plain;charset=utf-8'}});
 const pathname=url.pathname==='/'?'/':url.pathname.endsWith('/')?url.pathname:url.pathname+'/';
 const meta=getRouteMeta(pathname);
-if(meta&&url.pathname!==pathname)return Response.redirect(url.origin+pathname+url.search,301);
+if(meta&&url.pathname!==pathname&&pathname!=='/alugar/')return Response.redirect(url.origin+pathname+url.search,301);
 const title=escape(meta?.title||'Página não encontrada | Fortera');
 const imageTags=getImageHeadTags(pathname,Boolean(meta));
 const desc=escape(meta?.description||'Consulte atendimento e orçamento de caçambas.');
