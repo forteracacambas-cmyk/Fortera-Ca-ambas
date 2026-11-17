@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
-const MEASUREMENT_ID = 'G-Y0X2NE1EX6';
+const MEASUREMENT_ID = 'GTM-N3NHZ567';
 const STORAGE_KEY = 'fortera-analytics-consent';
 type Choice = 'accepted' | 'rejected';
 declare global {
@@ -51,15 +51,9 @@ export function AnalyticsConsent({ currentUrl }: { currentUrl: string }) {
     window.gtag = window.gtag || function () {
       window.dataLayer!.push(arguments);
     };
-    if (!document.getElementById('fortera-google-analytics')) {
-      window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
-      window.gtag('js', new Date());
-      window.gtag('config', MEASUREMENT_ID, { send_page_view: false, page_location: window.location.origin + currentUrl.split('?')[0], allow_google_signals: false, allow_ad_personalization_signals: false });
-      const script = document.createElement('script');
-      script.id = 'fortera-google-analytics';
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
-      document.head.appendChild(script);
+    if (!document.documentElement.dataset.forteraTagConfigured) {
+      document.documentElement.dataset.forteraTagConfigured = 'true';
+      window.gtag('config', MEASUREMENT_ID, { send_page_view: false, page_location: window.location.origin + currentUrl.split('?')[0] });
     }
     // Only the route is measured; URL queries and quote fields are not sent.
     window.gtag('event', 'page_view', { page_location: window.location.origin + currentUrl.split('?')[0], page_title: document.title });
