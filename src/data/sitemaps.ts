@@ -22,6 +22,19 @@ const header = '<?xml version="1.0" encoding="UTF-8"?>';
 const files = ['principal', ...NATIONAL_STATES.map(state => state.uf.toLowerCase())];
 const saoPauloUpdatedPaths = new Set(['/aluguel-de-cacamba/sp/', ...Object.keys(SAO_PAULO_LOCALITIES).filter(slug => !SAO_PAULO_PRESERVED.has(slug)).map(slug => '/aluguel-de-cacamba/sp/' + slug + '/')]);
 
+export function getSitemapPaths(): string[] {
+  return ['/sitemap.xml', ...files.map(file => '/sitemaps/' + file + '.xml')];
+}
+
+export function getRobotsTxt(): string {
+  const siteUrl = SITE_CONFIG.siteUrl?.trim();
+  if (siteUrl && !siteUrl.includes('localhost') && !siteUrl.includes('127.0.0.1')) {
+    const cleanUrl = siteUrl.replace(/\/$/, '');
+    return `User-agent: *\nAllow: /\n\nSitemap: ${cleanUrl}/sitemap.xml\n`;
+  }
+  return `User-agent: *\nAllow: /\n\n# Sitemap desativado até configuração de SITE_URL oficial em produção.\n`;
+}
+
 // Split by state for diagnosis in Search Console; no invented daily lastmod dates.
 export function getSitemapXml(pathname: string): string | undefined {
   if (pathname === '/sitemap.xml') return header + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + files.map(file => '<sitemap><loc>' + escapeXml(origin + '/sitemaps/' + file + '.xml') + '</loc></sitemap>').join('') + '</sitemapindex>';
