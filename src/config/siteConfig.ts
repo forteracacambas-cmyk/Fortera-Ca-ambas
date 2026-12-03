@@ -10,7 +10,7 @@ export const SUPABASE_ASSETS = {
   hero: '/images/obras/hero_fortera-6840.webp',
   produto: '/images/obras/produto_fortera-6840.webp',
   comparativo: '/images/obras/comparativo_fortera-6840.webp',
-  logo: 'https://omkxdavxrezrfxvsjsgi.supabase.co/storage/v1/object/public/site-images/logo-fortera.svg',
+  logo: '/images/logo-fortera.svg',
   favicon: 'https://omkxdavxrezrfxvsjsgi.supabase.co/storage/v1/object/public/site-images/favicon-fortera.svg',
 };
 

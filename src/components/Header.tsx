@@ -70,16 +70,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPath }) => {
           {/* Logo Oficial Fortera Caçambas sobre fundo branco */}
           <a 
             href="/" 
-            className="flex items-center group focus-visible-ring rounded-lg p-0.5"
+            className="flex items-center shrink-0 group focus-visible-ring rounded-lg p-0.5"
             title="Fortera Caçambas - Início"
           >
-            <div className="bg-white px-3 py-1.5 rounded-lg shadow-sm flex items-center justify-center group-hover:bg-slate-50 transition-colors border border-slate-200">
+            <div className="bg-white px-3 py-1.5 rounded-lg shadow-sm flex items-center justify-center group-hover:bg-slate-50 transition-colors border border-slate-200 shrink-0">
               <img
                 src={SITE_CONFIG.logo}
                 alt="Fortera Caçambas"
-                className="h-8 sm:h-9 w-auto object-contain"
+                className="block h-8 sm:h-9 w-auto object-contain shrink-0"
                 width="160"
                 height="39"
+                loading="eager"
+                decoding="async"
               />
             </div>
           </a>
