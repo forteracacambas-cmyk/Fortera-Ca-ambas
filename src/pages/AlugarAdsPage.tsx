@@ -12,10 +12,98 @@ import {
 import { SeoHead } from '../components/SeoHead';
 import { DUMPSTER_SIZES } from '../data/dumpsterSizes';
 import { SERVICES_DATA } from '../data/servicesData';
-import { RENTAL_PERIODS, SITE_CONFIG, SITE_IMAGES } from '../config/siteConfig';
+import { RENTAL_PERIODS, SITE_CONFIG } from '../config/siteConfig';
 
-const ADS_WHATSAPP_NUMBER = '5511992435631';
-const ADS_WHATSAPP_DISPLAY = '(11) 99243-5631';
+const ADS_WHATSAPP_NUMBER = '5511977888395';
+const ADS_WHATSAPP_DISPLAY = '(11) 97788-8395';
+
+const HERO_PHOTO = {
+  src: '/assets/aistudio/Ca_amba_amarela_diante_de_obra_inacabada-5_c2bf2792.png',
+  alt: 'Caçamba amarela estacionária com faixas refletivas posicionada diante de obra para coleta de entulho',
+};
+
+const DELIVERY_PHOTO = {
+  src: '/assets/aistudio/Caminh_o_Munck_com_Ca_amba_Amarela-4_a396f142.png',
+  alt: 'Caminhão poliguindaste operando a entrega e retirada de caçamba amarela de entulho',
+};
+
+const PERIOD_PHOTOS: Record<string, { src: string; alt: string }> = {
+  '1-dia': {
+    src: '/assets/aistudio/Ca_amba_Amarela_em_Rua_Residencial-1_be780d19.png',
+    alt: 'Caçamba amarela estacionada em rua residencial para locação rápida de 1 dia',
+  },
+  '3-dias': {
+    src: '/assets/aistudio/Ca_amba_Amarela_com_Entulho_na_Rua-2_15b95c66.png',
+    alt: 'Caçamba estacionária amarela com entulho de reforma para locação de 3 dias',
+  },
+  '7-dias': {
+    src: '/assets/aistudio/Ca_amba_amarela_diante_de_obra_inacabada-5_c2bf2792.png',
+    alt: 'Caçamba amarela diante de construção para plano semanal de 7 dias',
+  },
+  '15-dias': {
+    src: '/assets/aistudio/Caminh_o_Munck_com_Ca_amba_Amarela-4_a396f142.png',
+    alt: 'Caminhão poliguindaste transportando caçamba amarela para locação de 15 dias',
+  },
+  '1-mes': {
+    src: '/assets/aistudio/P_tio_Industrial_com_Ca_ambas_Amarelas-2_970a464b.png',
+    alt: 'Caçambas estacionárias amarelas no pátio para locação mensal com troca semanal',
+  },
+  '2-meses': {
+    src: '/assets/aistudio/P_tio_industrial_com_ca_ambas_amarelas-3_2b95ede8.png',
+    alt: 'Fileira de caçambas amarelas prontas para atendimento contínuo de 2 meses',
+  },
+  '3-meses': {
+    src: '/assets/aistudio/P_tio_Industrial_com_Caminh_o_e_Ca_ambas_Amarelas-5_afb1a433.png',
+    alt: 'Caminhão poliguindaste e caçambas no pátio operacional para obras de 3 meses',
+  },
+  outro: {
+    src: '/assets/aistudio/P_tio_industrial_com_ca_ambas_amarelas-4_ec5e74fc.png',
+    alt: 'Caçambas estacionárias amarelas sob cobertura para prazos personalizados',
+  },
+};
+
+const COMPANY_GALLERY = [
+  {
+    src: '/assets/aistudio/Caminh_es_industriais_no_p_tio_ensolarado-3_9d298143.png',
+    title: 'Frota com Caminhões Poliguindaste',
+    caption: 'Veículos preparados para entrega, posicionamento e retirada programada de caçambas.',
+  },
+  {
+    src: '/assets/aistudio/P_tio_Industrial_com_Cont_ineres_Amarelos-1_248fe8c2.png',
+    title: 'Base e Portão de Acesso Operacional',
+    caption: 'Área estruturada para organização de caçambas e despacho diário para obras.',
+  },
+  {
+    src: '/assets/aistudio/P_tio_Industrial_com_Ca_ambas_Amarelas-2_970a464b.png',
+    title: 'Pátio com Caçambas Estacionárias',
+    caption: 'Conjunto de caçambas amarelas revisadas para obras, reformas e demolições.',
+  },
+  {
+    src: '/assets/aistudio/P_tio_industrial_com_ca_ambas_amarelas-4_ec5e74fc.png',
+    title: 'Galpão e Manutenção de Caçambas',
+    caption: 'Inspeção estrutural, pintura e verificação antes do envio para o cliente.',
+  },
+  {
+    src: '/assets/aistudio/P_tio_industrial_com_ca_ambas_amarelas-3_2b95ede8.png',
+    title: 'Disponibilidade por Volume',
+    caption: 'Unidades padronizadas para resíduos de construção civil e reformas em geral.',
+  },
+  {
+    src: '/assets/aistudio/Caminh_o_Munck_com_Ca_amba_Amarela-4_a396f142.png',
+    title: 'Içamento e Transporte Seguro',
+    caption: 'Operação com braços hidráulicos articulados e travas de segurança.',
+  },
+  {
+    src: '/assets/aistudio/Ca_amba_Amarela_em_Rua_Residencial-1_be780d19.png',
+    title: 'Posicionamento em Via Urbana',
+    caption: 'Entrega rente à guia com faixas refletivas e cuidado com a circulação.',
+  },
+  {
+    src: '/assets/aistudio/Ca_amba_Amarela_com_Entulho_na_Rua-2_15b95c66.png',
+    title: 'Retirada de Entulho de Obra',
+    caption: 'Apoio para alvenaria, concreto, pisos e restos de construção dentro do limite da borda.',
+  },
+];
 
 function getAdsWhatsAppLink(message: string): string {
   return `https://wa.me/${ADS_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -30,20 +118,6 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5 f
     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.149.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.771-5.768-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.074-2.222-.559-1.826-.757-3.003-2.617-3.094-2.738-.091-.121-.741-.986-.741-1.88 0-.895.469-1.336.636-1.517.167-.182.365-.228.486-.228.122 0 .243.002.349.007.112.005.263-.042.411.316.152.365.517 1.262.563 1.354.045.091.076.198.015.319-.06.121-.091.198-.182.304-.091.106-.192.236-.274.317-.091.091-.186.19-.08.372.106.182.471.776 1.011 1.258.696.62 1.282.812 1.464.903.182.091.289.076.395-.046.106-.121.456-.532.577-.714.122-.182.243-.152.411-.091.167.061 1.064.502 1.246.593.182.091.304.137.349.213.045.076.045.441-.099.846z" />
   </svg>
 );
-
-const PERMITTED_WASTE = [
-  'Restos de alvenaria, tijolos, blocos cerâmicos e concreto',
-  'Argamassa, reboco, contrapiso e revestimentos cerâmicos',
-  'Pedras, terra limpa e sobras minerais de construção',
-  'Resíduos de reforma residencial e comercial (conforme triagem local)',
-];
-
-const RESTRICTED_WASTE = [
-  'Lixo doméstico, orgânico, restos de alimentos ou poda não combinada',
-  'Tintas, solventes, óleos, combustíveis e produtos químicos inflamáveis',
-  'Pneus, pilhas, baterias, amianto, eletrônicos e resíduos hospitalares',
-  'Gesso, drywall e madeiras dependem de confirmação e separação no orçamento',
-];
 
 const FAQ_ITEMS = [
   {
@@ -92,7 +166,7 @@ export const AlugarAdsPage: React.FC = () => {
         path="/alugar/"
         title="Alugar Caçamba de Entulho | Locação de Caçamba Fortera"
         description="Alugar caçamba de entulho para obras, reformas e demolições. Locação de caçamba estacionária de 3, 4, 5, 7 e 10 m³ com orçamento direto pelo WhatsApp."
-        telephone="+55-11-99243-5631"
+        telephone="+55-11-97788-8395"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'Service',
@@ -103,7 +177,7 @@ export const AlugarAdsPage: React.FC = () => {
             name: 'Fortera Caçambas',
             legalName: SITE_CONFIG.legalName,
             taxID: SITE_CONFIG.cnpj,
-            telephone: '+55-11-99243-5631',
+            telephone: '+55-11-97788-8395',
           },
           areaServed: { '@type': 'Country', name: 'Brasil' },
           description:
@@ -143,6 +217,20 @@ export const AlugarAdsPage: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="order-1 lg:col-span-7 space-y-6">
+                <div className="lg:hidden rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1A3856] bg-[#0B1B2C]">
+                  <img
+                    src={DELIVERY_PHOTO.src}
+                    alt={DELIVERY_PHOTO.alt}
+                    width={1024}
+                    height={1024}
+                    fetchPriority="high"
+                    className="w-full h-auto object-cover aspect-4/3"
+                  />
+                  <div className="p-3.5 bg-[#0B1B2C] text-xs text-slate-300 border-t border-[#1A3856]">
+                    Caminhão poliguindaste posicionando e recolhendo caçamba estacionária de entulho
+                  </div>
+                </div>
+
                 <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#FFC52D]">
                   Locação de Caçambas Estacionárias · Atendimento via WhatsApp
                 </p>
@@ -195,15 +283,15 @@ export const AlugarAdsPage: React.FC = () => {
               <div className="order-2 lg:col-span-5">
                 <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-[#1A3856] bg-[#0B1B2C]">
                   <img
-                    src={SITE_IMAGES.hero.src}
-                    alt="Caçamba estacionária para alugar em obra e retirada de entulho"
-                    width={SITE_IMAGES.hero.width}
-                    height={SITE_IMAGES.hero.height}
+                    src={HERO_PHOTO.src}
+                    alt={HERO_PHOTO.alt}
+                    width={1024}
+                    height={1024}
                     fetchPriority="high"
                     className="w-full h-auto object-cover aspect-4/3"
                   />
                   <div className="p-3.5 bg-[#0B1B2C] text-xs text-slate-300 border-t border-[#1A3856]">
-                    Locação de caçamba estacionária Fortera para descarte de entulho de obras e reformas
+                    Caçamba estacionária amarela com sinalização refletiva para aluguel e retirada de entulho
                   </div>
                 </div>
               </div>
@@ -491,18 +579,18 @@ export const AlugarAdsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="hidden lg:block lg:col-span-6">
                 <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-slate-700 bg-slate-950">
                   <img
-                    src={SITE_IMAGES.delivery.src}
-                    alt="Caçamba estacionária para locação e coleta de entulho de obra"
-                    width={SITE_IMAGES.delivery.width}
-                    height={SITE_IMAGES.delivery.height}
+                    src={DELIVERY_PHOTO.src}
+                    alt={DELIVERY_PHOTO.alt}
+                    width={1024}
+                    height={1024}
                     loading="lazy"
-                    className="w-full h-auto object-cover aspect-16/9"
+                    className="w-full h-auto object-cover aspect-4/3"
                   />
-                  <div className="p-3.5 bg-slate-950 text-slate-400 text-xs">
-                    Caçamba estacionária Fortera para descarte organizado de resíduos da construção civil
+                  <div className="p-3.5 bg-slate-950 text-slate-300 text-xs">
+                    Caminhão poliguindaste posicionando e recolhendo caçamba estacionária de entulho
                   </div>
                 </div>
               </div>
@@ -510,7 +598,7 @@ export const AlugarAdsPage: React.FC = () => {
           </div>
         </section>
 
-        {/* PRAZOS DE LOCAÇÃO */}
+        {/* PRAZOS DE LOCAÇÃO COM FOTOS DE CAÇAMBA */}
         <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="max-w-3xl mx-auto text-center mb-12">
@@ -526,54 +614,69 @@ export const AlugarAdsPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {displayedPeriods.map((period) => (
-                <article
-                  key={period.id}
-                  className={`rounded-2xl p-6 flex flex-col justify-between bg-white border ${
-                    period.isPopular
-                      ? 'border-2 border-[#10263D] shadow-lg'
-                      : 'border-slate-200 shadow-sm'
-                  }`}
-                >
-                  <div>
-                    {period.isPopular && (
-                      <div className="text-[11px] font-black uppercase tracking-wider text-amber-800 mb-1.5">
-                        Mais solicitado · Plano Semanal
+              {displayedPeriods.map((period) => {
+                const photo = PERIOD_PHOTOS[period.id] || PERIOD_PHOTOS['7-dias'];
+                return (
+                  <article
+                    key={period.id}
+                    className={`rounded-2xl overflow-hidden flex flex-col justify-between bg-white border ${
+                      period.isPopular
+                        ? 'border-2 border-[#10263D] shadow-lg'
+                        : 'border-slate-200 shadow-sm'
+                    }`}
+                  >
+                    <div>
+                      <div className="aspect-4/3 overflow-hidden bg-slate-100 border-b border-slate-200">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={1024}
+                          height={1024}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
                       </div>
-                    )}
-                    <h3 className="text-2xl font-black text-[#10263D] mb-2">{period.shortLabel}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                      {period.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-slate-100 space-y-2.5">
-                    <div className="text-xs font-semibold text-slate-500">
-                      Valor: <strong className="text-[#10263D]">Consultar no WhatsApp</strong>
+                      <div className="p-5 pb-4">
+                        {period.isPopular && (
+                          <div className="text-[11px] font-black uppercase tracking-wider text-amber-800 mb-1.5">
+                            Mais solicitado · Plano Semanal
+                          </div>
+                        )}
+                        <h3 className="text-2xl font-black text-[#10263D] mb-2">{period.shortLabel}</h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {period.description}
+                        </p>
+                      </div>
                     </div>
-                    <a
-                      href={getAdsWhatsAppLink(
-                        `Olá! Gostaria de consultar o valor para alugar uma caçamba de entulho pelo prazo de ${period.shortLabel}.`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-direct-whatsapp="true"
-                      className={`w-full text-center font-bold text-xs py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5 ${
-                        period.isPopular
-                          ? 'bg-[#25D366] hover:bg-[#20BD5A] text-white'
-                          : 'bg-[#10263D] hover:bg-[#1A3856] text-[#FFC52D]'
-                      }`}
-                    >
-                      <WhatsAppIcon
-                        className={`w-3.5 h-3.5 shrink-0 ${
-                          period.isPopular ? 'fill-white' : 'fill-[#FFC52D]'
+
+                    <div className="px-5 pb-5 pt-4 border-t border-slate-100 space-y-2.5">
+                      <div className="text-xs font-semibold text-slate-500">
+                        Valor: <strong className="text-[#10263D]">Consultar no WhatsApp</strong>
+                      </div>
+                      <a
+                        href={getAdsWhatsAppLink(
+                          `Olá! Gostaria de consultar o valor para alugar uma caçamba de entulho pelo prazo de ${period.shortLabel}.`
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-direct-whatsapp="true"
+                        className={`w-full text-center font-bold text-xs py-2.5 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5 ${
+                          period.isPopular
+                            ? 'bg-[#25D366] hover:bg-[#20BD5A] text-white'
+                            : 'bg-[#10263D] hover:bg-[#1A3856] text-[#FFC52D]'
                         }`}
-                      />
-                      <span>Consultar {period.shortLabel}</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
+                      >
+                        <WhatsAppIcon
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            period.isPopular ? 'fill-white' : 'fill-[#FFC52D]'
+                          }`}
+                        />
+                        <span>Consultar {period.shortLabel}</span>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -643,59 +746,6 @@ export const AlugarAdsPage: React.FC = () => {
           </div>
         </section>
 
-        {/* O QUE PODE E NÃO PODE NA CAÇAMBA */}
-        <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="max-w-3xl mb-10">
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-slate-500">
-                Regras de Descarte e Segurança
-              </p>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#10263D] tracking-tight mt-1">
-                O que pode e o que não pode colocar na caçamba de entulho
-              </h2>
-              <p className="text-slate-600 text-base mt-2">
-                Informar corretamente os resíduos no orçamento evita recusa na retirada ou custos extras de triagem.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7">
-                <h3 className="text-lg font-black text-[#10263D] mb-4 flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 inline-flex items-center justify-center">
-                    <Check className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span>Entulho e materiais geralmente aceitos</span>
-                </h3>
-                <ul className="space-y-3 text-sm text-slate-700">
-                  {PERMITTED_WASTE.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7">
-                <h3 className="text-lg font-black text-[#10263D] mb-4 flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 inline-flex items-center justify-center">
-                    <AlertTriangle className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span>Resíduos proibidos ou sob consulta prévia</span>
-                </h3>
-                <ul className="space-y-3 text-sm text-slate-700">
-                  {RESTRICTED_WASTE.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <X className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* PERGUNTAS FREQUENTES */}
         <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -738,6 +788,117 @@ export const AlugarAdsPage: React.FC = () => {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* PÁGINA DA EMPRESA — SOBRE A FORTERA, ESTRUTURA E FOTOS */}
+        <section id="sobre-empresa" className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-6 space-y-5">
+                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-amber-800">
+                  Sobre a Empresa
+                </p>
+                <h2 className="text-3xl sm:text-4xl font-black text-[#10263D] tracking-tight leading-tight">
+                  Conheça a Fortera Caçambas: estrutura, frota e compromisso com sua obra
+                </h2>
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                  A <strong>Fortera Caçambas</strong> ({SITE_CONFIG.legalName}) atua no aluguel e locação de caçambas estacionárias para retirada de entulho de obras residenciais, reformas comerciais e pequenas demolições, coordenando o atendimento com empresas parceiras locais e transparência total em cada orçamento.
+                </p>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Do contato inicial até a retirada final da caçamba, todas as informações de tamanho, prazo de permanência, valor, acesso do caminhão poliguindaste e normas de descarte são confirmadas com clareza pelo WhatsApp antes da contratação.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div className="bg-white rounded-xl border border-slate-200 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Identificação Legal
+                    </div>
+                    <div className="text-sm font-black text-[#10263D] mt-1">
+                      {SITE_CONFIG.legalName}
+                    </div>
+                    <div className="text-xs text-slate-600 mt-1">CNPJ: {SITE_CONFIG.cnpj}</div>
+                  </div>
+                  <div className="bg-white rounded-xl border border-slate-200 p-4">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Atendimento Direto
+                    </div>
+                    <div className="text-sm font-black text-[#10263D] mt-1">
+                      WhatsApp {ADS_WHATSAPP_DISPLAY}
+                    </div>
+                    <div className="text-xs text-slate-600 mt-1">
+                      Orçamento sem compromisso para sua obra
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-1">
+                  <a
+                    href={GENERIC_WA_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-direct-whatsapp="true"
+                    className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-black text-sm px-6 py-3.5 rounded-xl shadow transition-transform active:scale-95 focus-visible-ring"
+                  >
+                    <WhatsAppIcon className="w-5 h-5 fill-white shrink-0" />
+                    <span>Falar com a Empresa no WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-white">
+                  <img
+                    src="/assets/aistudio/P_tio_Industrial_com_Caminh_o_e_Ca_ambas_Amarelas-5_afb1a433.png"
+                    alt="Pátio operacional da empresa com escritório, caminhão poliguindaste e caçambas amarelas"
+                    width={1024}
+                    height={1024}
+                    loading="lazy"
+                    className="w-full h-auto object-cover aspect-4/3"
+                  />
+                  <div className="p-4 bg-white border-t border-slate-200 text-xs sm:text-sm text-slate-600">
+                    Pátio operacional com escritório administrativo, caminhão poliguindaste e caçambas estacionárias prontas para locação.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                  <h3 className="text-2xl font-black text-[#10263D]">
+                    Fotos da Estrutura, Frota e Caçambas em Operação
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1">
+                    Registros reais do pátio, caminhões poliguindaste e caçambas estacionárias amarelas para retirada de entulho.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {COMPANY_GALLERY.map((photo, idx) => (
+                  <figure
+                    key={idx}
+                    className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col"
+                  >
+                    <div className="aspect-4/3 overflow-hidden bg-slate-100 border-b border-slate-200">
+                      <img
+                        src={photo.src}
+                        alt={photo.title}
+                        width={1024}
+                        height={1024}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="p-4 space-y-1 flex-1">
+                      <div className="text-sm font-black text-[#10263D]">{photo.title}</div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{photo.caption}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -840,7 +1001,7 @@ export const AlugarAdsPage: React.FC = () => {
         </div>
       </footer>
 
-      {/* BOTÃO FLUTUANTE DEDICADO EXCLUSIVAMENTE AO WHATSAPP 5511992435631 */}
+      {/* BOTÃO FLUTUANTE DEDICADO EXCLUSIVAMENTE AO WHATSAPP 5511977888395 */}
       <div className="fixed bottom-4 right-4 z-50" data-contact-source="floating">
         <a
           href={GENERIC_WA_URL}
