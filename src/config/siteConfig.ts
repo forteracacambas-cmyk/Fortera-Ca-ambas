@@ -166,8 +166,8 @@ export const SITE_CONFIG = {
   tagline: 'Sua obra avança. O entulho sai.',
   subtitle: 'Aluguel de caçambas estacionárias para obras, reformas e demolições com atendimento nacional.',
   email: 'forteracacambas@gmail.com',
-  whatsapp: '5511957596840',
-  whatsappFormatted: '(11) 95759-6840',
+  whatsapp: '5511977888395',
+  whatsappFormatted: '(11) 97788-8395',
   siteUrl: (typeof process !== 'undefined' && process.env?.SITE_URL) || 
            (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SITE_URL) || 'https://forteracacambas.com',
   logo: SUPABASE_ASSETS.logo,
@@ -194,7 +194,7 @@ export function getCanonicalUrl(path: string): string | null {
  * Helper para links WhatsApp se configurado
  */
 export function getWhatsAppLink(message: string): string {
-  const cleanNumber = SITE_CONFIG.whatsapp.replace(/\D/g, '') || '5511957596840';
+  const cleanNumber = SITE_CONFIG.whatsapp.replace(/\D/g, '') || '5511977888395';
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 

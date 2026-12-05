@@ -9,7 +9,7 @@ Site institucional e plataforma de conversão para **FORTERA CAÇAMBAS** (alugue
 
 - [Site oficial da Fortera Caçambas](https://forteracacambas.com/)
 - [Atendimento por estado e cidade](https://forteracacambas.com/atendimento/)
-- WhatsApp comercial: **(11) 95759-6840**.
+- WhatsApp comercial: **(11) 97788-8395**.
 
 ### Exemplos de páginas estaduais
 
@@ -60,7 +60,7 @@ Quando você tiver os dados oficiais, edite `src/config/siteConfig.ts` ou defina
 2. **WhatsApp Comercial:**
    - Preencha no `siteConfig.ts`:
      ```ts
-     whatsapp: '5511957596840', // Apenas números com DDI + DDD
+     whatsapp: '5511977888395', // Apenas números com DDI + DDD
      ```
    - O formulário de orçamento exibirá automaticamente a opção de envio direto para a API do WhatsApp (`wa.me`) com a mensagem formatada. Enquanto estiver vazio, o site oferece o fluxo de e-mail (`mailto:forteracacambas@gmail.com`).
 

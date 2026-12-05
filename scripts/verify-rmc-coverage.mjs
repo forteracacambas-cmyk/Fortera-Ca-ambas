@@ -21,7 +21,7 @@ try {
     assert.ok(html.includes('rel="canonical" href="'+origin+p+'"'));
     assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
     assert.ok(!html.includes('<form')&&!html.includes('noindex'));
-    const messages=[...html.matchAll(/href="https:\/\/wa.me\/5511957596840\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1]));
+    const messages=[...html.matchAll(/href="https:\/\/wa.me\/5511977888395\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1]));
     assert.ok(messages.some(m=>m.includes(city.name)&&m.includes('Meu bairro é:')));
     const meta=html.match(/<meta name="description" content="([^"]+)"/)[1];
     assert.ok(meta.includes(city.name)&&meta.includes(coverage.places[0]));

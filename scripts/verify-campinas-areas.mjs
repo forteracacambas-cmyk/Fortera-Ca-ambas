@@ -23,7 +23,7 @@ try{
   assert.ok(h.includes('id="capacidades"')&&h.includes('id="localidade"'));
   assert.ok(h.includes('"@type":"Service"')&&h.includes('"areaServed"'));assert.ok(h.includes('Campinas'));
   assert.ok(h.includes('src="'+image+'"'));assert.equal(d.getPageImages(route)[0],image);await fs.access('public'+image);await fs.access('public'+image.replace('.webp','-640.webp'));
-  const messages=[...h.matchAll(/href="https:\/\/wa.me\/5511957596840\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1].replaceAll('&#x27;',"'").replaceAll('&amp;','&')));
+  const messages=[...h.matchAll(/href="https:\/\/wa.me\/5511977888395\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1].replaceAll('&#x27;',"'").replaceAll('&amp;','&')));
   assert.ok(messages.some(m=>m.includes(area.name)&&m.includes('Campinas')&&m.includes('5 m³')),route+' contextual quote');
   assert.ok(sitemap.includes('<loc>'+origin+route+'</loc><lastmod>2026-10-28</lastmod>'),'sitemap');
   for(const other of d.campinasRelatedAreas(area).slice(0,16))assert.ok(h.includes('href="'+d.campinasAreaPath(other)+'"'));

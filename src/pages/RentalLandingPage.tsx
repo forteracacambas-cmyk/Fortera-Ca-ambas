@@ -28,7 +28,7 @@ export function RentalLandingPage({ page }: { page: RentalLanding }) {
           <p className="text-[#FFC52D] text-xs sm:text-sm font-bold uppercase tracking-widest mb-5">{page.eyebrow}</p>
           <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] max-w-xl">{page.heading}</h1>
           <p className="mt-6 text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">{page.intro}</p>
-          <div className="flex flex-wrap gap-4 items-center mt-8">{cta(page.cta)}<a href="https://wa.me/5511957596840?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba." className="inline-flex gap-2 items-center font-semibold py-3 underline underline-offset-4 text-white">Solicitar orçamento agora <ArrowDown size={16} aria-hidden="true"/></a></div>
+          <div className="flex flex-wrap gap-4 items-center mt-8">{cta(page.cta)}<a href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba." className="inline-flex gap-2 items-center font-semibold py-3 underline underline-offset-4 text-white">Solicitar orçamento agora <ArrowDown size={16} aria-hidden="true"/></a></div>
           <p className="mt-5 text-sm text-slate-300 flex items-center gap-2"><MapPin size={16} aria-hidden="true"/>Atendimento nacional · Condições por endereço</p>
         </div>
         <figure className="relative">

@@ -22,7 +22,7 @@ try {
   const {status,html}=await render(route);assert.equal(status,200,route);assert.equal((html.match(/<h1[ >]/g)||[]).length,1,route);
   assert.ok(html.includes('rel="canonical" href="'+origin+route+'"'),route);assert.ok(html.includes('index, follow, max-image-preview:large'),route);
   assert.ok(!html.includes('<form')&&!html.includes('undefined')&&!html.includes('[object Object]'),route);
-  assert.ok(html.includes('wa.me/5511957596840?text='),route);assert.ok(xml.includes('<loc>'+origin+route+'</loc>'),route);
+  assert.ok(html.includes('wa.me/5511977888395?text='),route);assert.ok(xml.includes('<loc>'+origin+route+'</loc>'),route);
   const schemas=[...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m=>JSON.parse(m[1]));
   assert.equal(schemas.find(s=>s['@type']==='Service').areaServed.name,areaName);
   assert.equal(schemas.find(s=>s['@type']==='WebPage').primaryImageOfPage.contentUrl,origin+image);assert.ok(html.includes('src="'+image+'"'));await fs.access('cloudflare-dist'+image);

@@ -68,7 +68,7 @@ export const HomePage: React.FC = () => {
                   <span>Pedir Orçamento no WhatsApp</span>
                 </a>
                 <a
-                  href="https://wa.me/5511957596840?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
+                  href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
                   className="bg-[#FFC52D] hover:bg-[#EBB220] text-[#10263D] font-black text-base sm:text-lg px-6 py-4 rounded-xl shadow-lg text-center transition-transform active:scale-95 focus-visible-ring"
                 >
                   Solicitar orçamento agora
@@ -272,7 +272,7 @@ export const HomePage: React.FC = () => {
                       <span>Pedir {size.volume} no WhatsApp</span>
                     </a>
                     <a
-                      href="https://wa.me/5511957596840?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
+                      href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
                       className="block w-full text-center bg-[#10263D] hover:bg-[#1A3856] text-[#FFC52D] font-bold text-xs py-2 px-3 rounded-lg transition-colors focus-visible-ring"
                     >
                       Pedir orçamento agora
@@ -435,7 +435,7 @@ export const HomePage: React.FC = () => {
                     <span>Pedir {period.shortLabel} no Whats</span>
                   </a>
                   <a
-                    href="https://wa.me/5511957596840?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
+                    href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
                     className={`block w-full text-center text-xs font-bold py-1.5 px-3 rounded-lg transition-colors ${
                       period.isPopular
                         ? 'bg-[#10263D] hover:bg-[#1A3856] text-[#FFC52D]'

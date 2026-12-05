@@ -18,7 +18,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   path,
   type = 'website',
   jsonLd,
-  telephone = '+55-11-95759-6840',
+  telephone = '+55-11-97788-8395',
 }) => {
   // The same metadata source is used by SSR and client-side navigation.
   const route = getRouteMeta(path);

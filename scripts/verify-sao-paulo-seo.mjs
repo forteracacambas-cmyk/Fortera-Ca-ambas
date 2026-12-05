@@ -27,7 +27,7 @@ try{
   assert.ok(h.includes(local.immediate)&&h.includes(local.intermediate));
   for(const district of local.districts)assert.ok(h.includes(district.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;'))||h.includes(district),route+' district '+district);
   const image=d.getPageImages(route)[0];assert.ok(h.includes('src="'+image+'"'));await fs.access('public'+image);await fs.access('public'+image.replace('.webp','-640.webp'));
-  const messages=[...h.matchAll(/href="https:\/\/wa.me\/5511957596840\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1].replaceAll('&#x27;',String.fromCharCode(39)).replaceAll('&amp;','&')));assert.ok(messages.some(m=>m.includes(city.name)&&m.includes('5 m³')),route);
+  const messages=[...h.matchAll(/href="https:\/\/wa.me\/5511977888395\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1].replaceAll('&#x27;',String.fromCharCode(39)).replaceAll('&amp;','&')));assert.ok(messages.some(m=>m.includes(city.name)&&m.includes('5 m³')),route);
   assert.ok(h.includes('"@type":"Service"')&&h.includes('"areaServed"'));
   const related=towns.filter(c=>d.SAO_PAULO_LOCALITIES[c.slug].immediate===local.immediate&&c.id!==city.id);
   for(const c of related)assert.ok(h.includes('href="'+d.cityPath(c)+'"'),route+' related '+c.name);

@@ -27,7 +27,7 @@ try {
     assert.ok(!html.includes('name="robots" content="noindex"'));
     assert.ok(html.includes(area.planning)&&html.includes(area.access)&&html.includes(area.answer));
     assert.ok(!html.includes('<form')&&!html.includes('href="/orcamento/'));
-    assert.ok(html.includes('https://wa.me/5511957596840'));
+    assert.ok(html.includes('https://wa.me/5511977888395'));
     assert.ok(capital.includes('href="'+p+'"'),'capital discovers child');
     assert.ok(sitemap.includes('<loc>'+origin+p+'</loc>'),'listed in sitemap');
     const image='/images/obras/ilustracao-'+String(area.image).padStart(2,'0')+'.webp';

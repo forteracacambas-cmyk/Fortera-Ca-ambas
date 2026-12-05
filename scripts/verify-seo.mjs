@@ -39,7 +39,7 @@ for (const pathname of ['/', '/orcamento/', '/tamanhos-de-cacamba/', '/preco-alu
   const html = await response.text();
   assert.ok(html.includes('rel="canonical" href="' + origin + pathname + '"'), pathname + ': canonical');
   assert.equal([...html.matchAll(/<h1[ >]/g)].length, 1, pathname + ': one H1');
-  assert.ok(!html.includes('95759-5840'), pathname + ': old phone');
+  assert.ok(!html.includes('95759-5840') && !html.includes('95759-6840') && !html.includes('5511957596840'), pathname + ': old phone');
   for (const script of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)) JSON.parse(script[1]);
   const stateMatch = pathname.match(/^\/aluguel-de-cacamba\/([a-z]{2})\/$/);
   if (stateMatch) {
@@ -68,7 +68,7 @@ for (const pathname of rentalPaths) {
   assert.ok(html.includes('rel="canonical" href="' + origin + pathname + '"'), 'self canonical');
   assert.equal([...html.matchAll(/<h1[ >]/g)].length, 1, 'one landing H1');
   assert.ok(!html.includes('ViaCEP') && !html.includes('<form'), 'no CEP or quote form');
-  assert.ok(html.includes('https://wa.me/5511957596840'), 'WhatsApp destination');
+  assert.ok(html.includes('https://wa.me/5511977888395'), 'WhatsApp destination');
   assert.ok(html.includes('srcSet="/images/obras/') || html.includes('srcset="/images/obras/'), 'responsive hero');
   assert.ok(html.includes('&quot;@type&quot;:&quot;Service&quot;') || html.includes('"@type":"Service"'), 'service structured data');
   assert.ok(!html.includes('noindex'));

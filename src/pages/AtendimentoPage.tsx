@@ -171,7 +171,7 @@ export const AtendimentoPage: React.FC = () => {
 
                           <div className="pt-2 border-t border-slate-100">
                             <a
-                              href="https://wa.me/5511957596840?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
+                              href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
                               className="text-xs font-bold text-[#10263D] hover:text-amber-600 inline-flex items-center gap-1"
                             >
                               <span>Cotar caçamba em {st.uf}</span>
@@ -212,7 +212,7 @@ export const AtendimentoPage: React.FC = () => {
               <span>Falar no WhatsApp Oficial</span>
             </a>
             <a
-              href="https://wa.me/5511957596840?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
+              href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
               className="w-full sm:w-auto inline-block bg-[#FFC52D] hover:bg-[#EBB220] text-[#10263D] font-extrabold text-base px-8 py-3.5 rounded-lg transition-transform active:scale-95 focus-visible-ring"
             >
               Iniciar Orçamento com Meu Município

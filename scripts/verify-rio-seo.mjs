@@ -48,10 +48,10 @@ try {
     await fs.access('cloudflare-dist' + image);
     for (const district of data.RIO_LOCALITIES[city.slug].districts) assert.ok(html.includes(district.replaceAll('&', '&amp;').replaceAll("'", '&#x27;').replaceAll('"', '&quot;')), route + ' district ' + district);
     assert.ok(sitemap.includes('<loc>' + origin + route + '</loc>'));
-    assert.ok(html.includes('wa.me/5511957596840?text='), route);
+    assert.ok(html.includes('wa.me/5511977888395?text='), route);
     assert.ok(html.includes('id="atendimento-municipal"')&&html.includes('id="escolher-cacamba"'),route+' municipal improvements');
     for(const n of data.rioNeighborhoodNames(city.slug)) assert.ok(html.includes(escapeHtml(n)),route+' neighborhood '+n);
-    const messages=[...html.matchAll(/href="https:\/\/wa.me\/5511957596840\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1].replaceAll("&#x27;", "\u0027").replaceAll("&amp;","&")));
+    const messages=[...html.matchAll(/href="https:\/\/wa.me\/5511977888395\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1].replaceAll("&#x27;", "\u0027").replaceAll("&amp;","&")));
     for(const size of [3,4,5]) assert.ok(messages.some(m=>m.includes(city.name)&&m.includes(size+' m³')),route+' capacity '+size);
     assert.ok(messages.some(m=>m.includes(city.name)&&m.includes('7 dias')),route+' period');
     assert.ok(messages.some(m=>m.includes(city.name)&&m.includes('Meu bairro ou distrito é:')),route+' locality contact');

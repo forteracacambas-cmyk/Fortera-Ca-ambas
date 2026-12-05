@@ -10,15 +10,15 @@ try {
   assert.equal(LOCAL_SEO_PAGES.length,21);
   assert.ok(isMobileContact('Mozilla Android Mobile')); assert.ok(isMobileContact('Mozilla iPhone'));
   assert.ok(isMobileContact('Mozilla Macintosh',5)); assert.equal(isMobileContact('Windows NT 10.0'),false);
-  assert.equal(contactDestination(false,'https://wa.me/5511957596840'),'/contatopc/');
-  assert.ok(contactDestination(true,'/orcamento/').startsWith('https://wa.me/5511957596840'));
+  assert.equal(contactDestination(false,'https://wa.me/5511977888395'),'/contatopc/');
+  assert.ok(contactDestination(true,'/orcamento/').startsWith('https://wa.me/5511977888395'));
   const calls=[];const handlers={};
   globalThis.localStorage={getItem:()=> 'accepted'};
   globalThis.window={location:{hostname:'forteracacambas.com',pathname:'/aluguel-de-cacamba/sp/campinas/'},gtag:(...args)=>calls.push(args)};
   class Anchor { constructor(href){this.attrs={href,target:'_blank'};this.dataset={};} getAttribute(key){return this.attrs[key];}set href(value){this.attrs.href=value;}get href(){return this.attrs.href;}removeAttribute(key){delete this.attrs[key];}closest(selector){return selector==='a'?this:null;} }
   globalThis.Element=Anchor;
   for(const mobile of [true,false]){
-    const links=[new Anchor('https://wa.me/5511957596840?text=pedido'),new Anchor('/orcamento/?tamanho=4'),new Anchor('/tamanhos-de-cacamba/')];
+    const links=[new Anchor('https://wa.me/5511977888395?text=pedido'),new Anchor('/orcamento/?tamanho=4'),new Anchor('/tamanhos-de-cacamba/')];
     Object.defineProperty(globalThis,'navigator',{value:{userAgent:mobile?'Android Mobile':'Windows NT 10.0',maxTouchPoints:0},configurable:true});
     globalThis.document={querySelectorAll:()=>links,addEventListener:(name,fn)=>handlers[name]=fn,removeEventListener:()=>{}};
     ContactRouting({currentUrl:'/aluguel-de-cacamba/sp/campinas/'});
@@ -38,11 +38,11 @@ try {
     const route='/aluguel-de-cacamba/sp/'+city.slug+'/';const r=await worker.fetch(new Request(origin+route),{ASSETS:assets});const h=await r.text();
     assert.equal(r.status,200); assert.ok(h.includes('rel="canonical" href="'+origin+route+'"'));
     assert.equal((h.match(/<h1[ >]/g)||[]).length,1);assert.ok(h.includes(city.context));assert.ok(h.includes(city.tip));assert.ok(!h.includes('<form'));
-    assert.ok(h.includes('https://wa.me/5511957596840'));assert.ok(h.includes(LOCAL_IMAGES[city.slug]));
+    assert.ok(h.includes('https://wa.me/5511977888395'));assert.ok(h.includes(LOCAL_IMAGES[city.slug]));
     for(const suffix of ['', '-640']){const img=LOCAL_IMAGES[city.slug].replace('.webp',suffix+'.webp');assert.ok((await fs.stat('cloudflare-dist'+img)).size<250000);}
   }
   const pc=await(await worker.fetch(new Request(origin+'/contatopc/'),{ASSETS:assets})).text();
-  assert.ok(pc.includes('(11) 95759-6840') && pc.includes('telefone fixo ou celular'));
+  assert.ok(pc.includes('(11) 97788-8395') && pc.includes('telefone fixo ou celular'));
   assert.ok(!pc.includes('<button') && !pc.includes('href="tel:') && !pc.includes('Copiar número'),'desktop displays number without action buttons');
   assert.ok(!/<a[^>]+href="https:\/\/(wa\.me|api\.whatsapp\.com)/.test(pc),'no WhatsApp button on desktop page');
   console.log('PASS: 21 local pages, desktop contact, mobile/desktop routing, single event and all images. No test events sent to Google.');

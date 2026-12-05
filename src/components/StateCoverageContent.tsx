@@ -43,7 +43,7 @@ export function StateCoverageContent({ state }: { state: StateInfo }) {
       <h2 id="state-coverage-title" className="text-3xl font-black">Locação de caçamba de entulho {stateLocation(state)}</h2>
       <p className="mt-4 text-slate-600 leading-relaxed">A Fortera recebe pedidos de aluguel e locação de caçamba de entulho {stateLocation(state)} para obras, reformas e pequenas demolições. Fale diretamente com a equipe para escolher capacidade e período e combinar entrega, retirada e condições para o endereço da obra.</p>
       <nav aria-label="Atalhos para contratar caçamba" className="flex flex-wrap gap-3 mt-6">
-        <a href="https://wa.me/5511957596840?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba." className="rounded-lg bg-[#10263D] text-white px-4 py-3 font-bold">Solicitar orçamento agora</a>
+        <a href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba." className="rounded-lg bg-[#10263D] text-white px-4 py-3 font-bold">Solicitar orçamento agora</a>
         {state.uf === 'SP' && <a href="#municipios-atendidos" className="rounded-lg border px-4 py-3 font-bold">Ver municípios de São Paulo</a>}
         {state.uf === 'MG' && <a href="#municipios-atendidos" className="rounded-lg border px-4 py-3 font-bold">Ver os 853 municípios de Minas</a>}
         <a href="#duvidas-locacao" className="rounded-lg border px-4 py-3 font-bold">Preço e dúvidas</a>

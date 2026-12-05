@@ -16,7 +16,7 @@ try{
   assert.ok(html.includes('id="escolher-cacamba"'),route);assert.ok(html.includes('Consultar 3 m³')&&html.includes('Consultar 4 m³')&&html.includes('Consultar 5 m³'));
   assert.ok(html.includes('Consultar locação por 7 dias'));assert.ok(html.includes(profile.question));
   assert.ok(html.includes('<title>'+d.getRouteMeta(route).title+'</title>'));
-  const messages=[...html.matchAll(/href="https:\/\/wa.me\/5511957596840\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1]));
+  const messages=[...html.matchAll(/href="https:\/\/wa.me\/5511977888395\?text=([^"]+)"/g)].map(m=>decodeURIComponent(m[1]));
   assert.ok(messages.some(message=>message.includes(profile.name)&&message.includes('5 m³')),'city and capacity in contact');
   assert.ok(messages.some(message=>message.includes(profile.name)&&message.includes('7 dias')),'city and period in contact');checked.push(route);
  }
