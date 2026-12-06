@@ -62,7 +62,7 @@ export function getAllRoutes(): RouteMeta[] {
     {
       path: '/preco-aluguel-cacamba/',
       title: 'Quanto Custa Alugar uma Caçamba de Entulho? | Fortera',
-      description: 'Entenda os fatores que determinam o preço do aluguel de caçamba de entulho: volume, tipo de resíduo, prazo por dias, semanas ou meses e condições no orçamento.',
+      description: 'Veja o que comparar no preço do aluguel de caçamba: entrega, retirada, prazo e eventuais adicionais. Saiba quais dados enviar para cotar sua obra.',
       changefreq: 'monthly',
       priority: 0.9,
     },

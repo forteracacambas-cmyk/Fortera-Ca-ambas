@@ -55,6 +55,13 @@ export const SAO_PAULO_CITY_NOTES:Record<string,Note>={
  'ilhabela':{focus:'Logística avaliada antes de confirmar a locação',text:'Para a obra em Ilhabela, descreva o endereço e as condições necessárias para chegar ao imóvel. Se a operação depender de travessia, horários ou limitação de veículo, isso deve ser avaliado na proposta. Não presuma a mesma logística de um município vizinho.',tip:'Aguarde confirmação de transporte, custo total e datas antes de reservar.'},
 };
 export function saoPauloCityMeta(city:{name:string;slug:string}){
+  if (city.slug === 'bebedouro') {
+    return {
+      title: 'Aluguel de Caçamba em Bebedouro, SP | Fortera',
+      description: 'Peça orçamento de caçamba em Bebedouro, SP. Informe bairro ou distrito, material e prazo para consultar valor e disponibilidade.',
+    };
+  }
+
  const locality=SAO_PAULO_LOCALITIES[city.slug];
  const where=locality.districts.filter(name=>name!==city.name);
  const places=saoPauloNeighborhoodNames(city.slug);
