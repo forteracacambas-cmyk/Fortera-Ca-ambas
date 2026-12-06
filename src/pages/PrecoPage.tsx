@@ -1,8 +1,11 @@
 import { DumpsterSizeGallery } from '../components/DumpsterSizeGallery';
 import React from 'react';
 import { SeoHead } from '../components/SeoHead';
+import { getRouteMeta } from '../data/routesMetadata';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { getWhatsAppGenericLink } from '../config/siteConfig';
+
+const priceMeta = getRouteMeta('/preco-aluguel-cacamba/')!;
 
 export const PrecoPage: React.FC = () => {
   const priceFactors = [
@@ -35,8 +38,8 @@ export const PrecoPage: React.FC = () => {
   return (
     <div className="bg-white">
       <SeoHead
-        title="Preço de Aluguel de Caçamba: Fatores e Como Funciona | Fortera"
-        description="Entenda os fatores que determinam o preço do aluguel de caçamba de entulho: volume, tipo de resíduo, logística e condições confirmadas no orçamento."
+        title={priceMeta.title}
+        description={priceMeta.description}
         path="/preco-aluguel-cacamba/"
       />
 
@@ -59,6 +62,24 @@ export const PrecoPage: React.FC = () => {
         </div>
       </section>
 <section className="max-w-7xl mx-auto px-5 sm:px-6 py-12"><h2 className="text-3xl font-black">Escolha o tamanho da caçamba</h2><DumpsterSizeGallery/></section>
+
+      <section className="max-w-4xl mx-auto px-5 sm:px-6 py-12" aria-labelledby="comparar-orcamentos">
+        <h2 id="comparar-orcamentos" className="text-2xl sm:text-3xl font-black text-[#10263D]">
+          O que comparar no preço do aluguel
+        </h2>
+        <p className="mt-4 text-slate-700">
+          Peça o valor total para o mesmo endereço, tipo de entulho e período. Confirme por escrito quais serviços e taxas estão incluídos antes de agendar.
+        </p>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
+          <li>Entrega, retirada e destinação dos resíduos aceitos.</li>
+          <li>Tamanho da caçamba, limite de carga e dias de permanência.</li>
+          <li>Condições de troca, diária extra, reagendamento e eventual mão de obra para carregar.</li>
+        </ul>
+        <h3 className="mt-8 text-xl font-black text-[#10263D]">O que enviar para receber uma cotação</h3>
+        <p className="mt-3 text-slate-700">
+          Informe cidade, bairro ou CEP, data prevista, material removido e ponto de colocação. Se ainda tiver dúvidas, <a href="/tamanhos-de-cacamba/" className="font-semibold underline">compare os tamanhos de caçamba</a> ou <a href="/atendimento/" className="font-semibold underline">consulte sua região</a>.
+        </p>
+      </section>
 
       {/* Esclarecimento de Transparência */}
       <section className="py-12 bg-amber-50 border-b border-amber-200">
@@ -153,7 +174,7 @@ export const PrecoPage: React.FC = () => {
                 <span>Solicitar Orçamento no WhatsApp</span>
               </a>
               <a
-                href="https://wa.me/5511977888395?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20ca%C3%A7amba."
+                href={getWhatsAppGenericLink()}
                 className="w-full sm:w-auto inline-block bg-[#FFC52D] hover:bg-[#EBB220] text-[#10263D] font-black text-base px-8 py-4 rounded-xl shadow-md transition-transform active:scale-95 focus-visible-ring"
               >
                 Solicitar orçamento agora
