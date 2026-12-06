@@ -112,6 +112,13 @@ export const BAHIA_NEIGHBORHOODS: Record<string, { names: string[]; source: stri
 };
 
 export function bahiaCityMeta(city: { name: string; slug: string }) {
+  if (city.slug === 'porto-seguro') {
+    return {
+      title: 'Aluguel de Caçamba em Porto Seguro, BA | Fortera',
+      description: 'Peça orçamento de caçamba em Porto Seguro, BA. Envie bairro ou distrito, tipo de obra e data para confirmar atendimento e valor.',
+    };
+  }
+
   const locality = BAHIA_LOCALITIES[city.slug], note = BAHIA_CITY_NOTES[city.slug];
   return { title: `Aluguel de Caçamba em ${city.name} BA | Fortera`, description: note ? `Locação de caçamba de entulho em ${city.name}: ${note.focus.toLowerCase()}. Consulte entrega, retirada e tamanho. Orçamento direto.` : `Aluguel de caçamba de entulho em ${city.name}, região de ${locality.immediate}. Veja distritos, materiais e preparação da entrega. Peça orçamento para sua obra.` };
 }
