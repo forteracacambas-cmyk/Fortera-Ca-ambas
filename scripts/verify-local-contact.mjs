@@ -42,9 +42,9 @@ try {
     for(const suffix of ['', '-640']){const img=LOCAL_IMAGES[city.slug].replace('.webp',suffix+'.webp');assert.ok((await fs.stat('cloudflare-dist'+img)).size<250000);}
   }
   const pc=await(await worker.fetch(new Request(origin+'/contatopc/'),{ASSETS:assets})).text();
-  assert.ok(pc.includes('(11) 97788-8395') && pc.includes('telefone fixo ou celular'));
-  assert.ok(!pc.includes('<button') && !pc.includes('href="tel:') && !pc.includes('Copiar número'),'desktop displays number without action buttons');
-  assert.ok(!/<a[^>]+href="https:\/\/(wa\.me|api\.whatsapp\.com)/.test(pc),'no WhatsApp button on desktop page');
+  assert.ok(pc.includes('(11) 97788-8395'));
+  assert.ok(pc.includes('href="tel:+5511977888395"'));
+  assert.match(pc, /<a[^>]+href="https:\/\/wa\.me\/5511977888395[^"]*"[^>]+data-direct-whatsapp="true"/);
   console.log('PASS: 21 local pages, desktop contact, mobile/desktop routing, single event and all images. No test events sent to Google.');
 } finally {await fs.unlink(temp).catch(()=>{});}
 process.exit(0);
