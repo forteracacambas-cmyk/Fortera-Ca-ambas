@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'fortera-analytics-consent';
+const MEASUREMENT_ID = 'G-Y0X2NE1EX6';
 type Choice = 'accepted' | 'rejected';
 declare global {
   interface Window {
@@ -57,9 +58,20 @@ export function AnalyticsConsent({ currentUrl }: { currentUrl: string }) {
     if (!document.documentElement.dataset.forteraTagConfigured) {
       document.documentElement.dataset.forteraTagConfigured = 'true';
       window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      window.gtag('config', MEASUREMENT_ID, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+
+      // The Ads container does not load the GA4 destination.
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
+      document.head.appendChild(script);
     }
     // Only the route is measured; URL queries and quote fields are not sent.
-    window.gtag('event', 'page_view', { page_location: window.location.origin + currentUrl.split('?')[0], page_title: document.title });
+    window.gtag('event', 'page_view', { send_to: MEASUREMENT_ID, page_location: window.location.origin + currentUrl.split('?')[0], page_title: document.title });
   }, [choice, ready, currentUrl]);
 
   const save = (value: Choice) => {
