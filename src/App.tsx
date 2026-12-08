@@ -1,3 +1,4 @@
+import { NationalQuoteGuide } from './NationalQuoteGuide';
 import { FernandoNoronhaPage } from './pages/FernandoNoronhaPage';
 import { EnhancedCityPage } from './pages/EnhancedCityPage';
 import { DistritoFederalPage } from './pages/DistritoFederalPage';
@@ -236,6 +237,7 @@ export default function App({ initialUrl }: AppProps) {
 
       <main id="main-content" className="flex-1">
         {renderPage()}
+        <NationalQuoteGuide path={normalizedPath} />
       </main>
 
       <RentalTerms />
