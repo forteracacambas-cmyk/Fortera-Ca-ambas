@@ -81,6 +81,16 @@ export const PrecoPage: React.FC = () => {
         </p>
       </section>
 
+      <section className="max-w-4xl mx-auto px-5 sm:px-6 pb-10" aria-labelledby="preco-por-cidade">
+        <h2 id="preco-por-cidade" className="text-2xl font-black text-[#10263D]">Como cotar por cidade</h2>
+        <p className="mt-3 text-slate-700">Consulte as orientações de entrega e os dados que você precisa enviar para receber um orçamento no endereço da obra.</p>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3 font-semibold">
+          <li><a className="underline" href="/aluguel-de-cacamba/sp/botucatu/">Preço de caçamba em Botucatu</a></li>
+          <li><a className="underline" href="/aluguel-de-cacamba/rs/sapucaia-do-sul/">Caçamba em Sapucaia do Sul</a></li>
+          <li><a className="underline" href="/aluguel-de-cacamba/sp/caraguatatuba/">Caçamba em Caraguatatuba</a></li>
+        </ul>
+      </section>
+
       {/* Esclarecimento de Transparência */}
       <section className="py-12 bg-amber-50 border-b border-amber-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">

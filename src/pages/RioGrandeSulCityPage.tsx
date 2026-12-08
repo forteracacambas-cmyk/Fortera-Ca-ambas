@@ -1,3 +1,4 @@
+import { LocalQuoteChecklist } from '../components/LocalQuoteChecklist';
 import React from 'react';
 import { ArrowRight, MessageCircle, MapPin, Truck, Ruler, CalendarDays, Check } from 'lucide-react';
 import { MUNICIPALITIES, cityPath } from '../data/nationalCoverage';
@@ -38,6 +39,7 @@ export function RioGrandeSulCityPage({ slug }: { slug: string }) {
       <div><p className="text-[#FFC52D] text-xs font-bold uppercase tracking-widest">Rio Grande do Sul · Região de {locality.immediate}</p><h1 className="mt-5 text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08]">Aluguel de caçamba {rioGrandeSulCityLocation(city.name)}.</h1><p className="text-lg text-slate-200 mt-6 leading-relaxed">Caçamba de entulho para reforma, construção e pequenas demolições. Conte onde fica sua obra {rioGrandeSulCityLocation(city.name)} e combine tamanho, período, entrega e retirada com a Fortera.</p><div className="mt-8">{cta()}</div><p className="text-sm text-slate-300 mt-5">Contato direto · Sem formulário · Condições para o seu endereço</p></div>
       <figure><img src={image} srcSet={`${image.replace('.webp', '-640.webp')} 640w, ${image} 1280w`} sizes="(min-width: 1024px) 48vw, 100vw" width={1280} height={1280} fetchPriority="high" alt="Caçamba amarela com entulho em frente a uma obra" className="w-full aspect-square object-cover rounded-3xl shadow-xl"/><figcaption className="text-xs text-slate-300 mt-3">Imagem de referência. Operação e disponibilidade confirmadas para o endereço.</figcaption><div className="mt-5 rounded-2xl border border-slate-600 p-5 bg-[#1A3856]"><p className="text-xs text-[#FFC52D] font-bold uppercase tracking-widest">Antes de começar</p><p className="font-bold mt-2">{note?.focus || guide.title}</p></div></figure>
     </div></section>
+    <LocalQuoteChecklist path={path} />
 
     <RioGrandeSulRentalOptions city={city}/>
     <RioGrandeSulNeighborhoodCoverage city={city}/>

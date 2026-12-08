@@ -1,3 +1,4 @@
+import { LOCAL_QUOTE } from './localQuoteSeo';
 import { RMC_COVERAGE } from './rmcCoverage';
 import neighborhoods from './saoPauloNeighborhoods.json';
 import localities from './saoPauloLocalities.json';
@@ -55,6 +56,9 @@ export const SAO_PAULO_CITY_NOTES:Record<string,Note>={
  'ilhabela':{focus:'Logística avaliada antes de confirmar a locação',text:'Para a obra em Ilhabela, descreva o endereço e as condições necessárias para chegar ao imóvel. Se a operação depender de travessia, horários ou limitação de veículo, isso deve ser avaliado na proposta. Não presuma a mesma logística de um município vizinho.',tip:'Aguarde confirmação de transporte, custo total e datas antes de reservar.'},
 };
 export function saoPauloCityMeta(city:{name:string;slug:string}){
+  const localQuote = LOCAL_QUOTE['/aluguel-de-cacamba/sp/' + city.slug + '/'];
+  if (localQuote) return { title: localQuote.title, description: localQuote.description };
+
   if (city.slug === 'bebedouro') {
     return {
       title: 'Aluguel de Caçamba em Bebedouro, SP | Fortera',
