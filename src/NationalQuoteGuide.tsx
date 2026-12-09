@@ -61,7 +61,7 @@ const localGuides = [
     "sp/sao-paulo/zona-sul",
     "Zona Sul de São Paulo",
     "Como cotar caçamba por bairro na Zona Sul",
-    "Informe bairro e CEP, mesmo em endereços próximos. A operação depende do ponto em que a caçamba ficará e do acesso na entrega e retirada. Se houver portaria ou restrição de entrada, avise já no orçamento."
+    "Informe bairro e CEP, mesmo em endereços próximos. A operação depende do ponto em que a caçamba ficará e do acesso na entrega e retirada. Se houver portaria ou restrição de entrada, avise já no orçamento. Envie uma foto da entrada e diga se existe uma vaga livre para manobra. Combine quem vai liberar a passagem no dia da retirada."
   ]
 ];
 
@@ -97,13 +97,13 @@ sections.set(prefix + 'sp/sao-paulo/', {
 });
 sections.set(sizes, {
   heading: 'Qual tamanho de caçamba pedir para a sua obra?',
-  body: 'Para comparar 3, 4 e 5 m³, diga quais partes da obra serão removidas e quais materiais sairão. Um recipiente pode atingir o limite de peso antes de encher, principalmente ao receber concreto, contrapiso ou terra. Confirme a carga aceita antes de reservar.',
-  links: [[price, 'Veja como tamanho e carga entram no preço'], [coverage, 'Consulte disponibilidade por cidade']],
+  body: 'Uma caçamba de 3 m³ pode atender uma reforma pontual. Para avaliar 4 ou 5 m³, descreva a quantidade e o tipo de resíduo, pois o peso também limita a carga. Confirme as medidas externas com a equipe para conferir se o recipiente cabe no local. Um recipiente pode atingir o limite de peso antes de encher, principalmente ao receber concreto, contrapiso ou terra. Confirme a carga aceita antes de reservar.',
+  links: [['/guias/cacamba-para-reforma-de-banheiro/', 'Escolha a caçamba para reforma de banheiro'], ['/guias/cacamba-para-troca-de-piso/', 'Planeje o descarte de piso e contrapiso'], [price, 'Veja como tamanho e carga entram no preço'], [coverage, 'Consulte disponibilidade por cidade']],
 });
 sections.set('/locacao-de-cacamba/', {
   heading: 'Da cotação à retirada da caçamba',
   body: 'Envie o CEP da obra, tipo de entulho, data de início e informação sobre o acesso. Peça que o orçamento indique o período, os materiais aceitos e o que está incluído na entrega e na retirada.',
-  links: [[price, 'Compare o preço da locação de caçamba'], [sizes, 'Escolha a capacidade para o entulho'], [coverage, 'Encontre atendimento na sua cidade']],
+  links: [['/guias/como-comparar-orcamento-de-cacamba/', 'Confira o que comparar numa cotação'], [price, 'Compare o preço da locação de caçamba'], [sizes, 'Escolha a capacidade para o entulho'], [coverage, 'Encontre atendimento na sua cidade']],
 });
 
 export function NationalQuoteGuide({ path }: { path: string }) {
