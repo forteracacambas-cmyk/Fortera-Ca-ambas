@@ -29,6 +29,42 @@ export interface GuideItem {
 
 export const PRACTICAL_GUIDES: GuideItem[] = [
   {
+    slug: 'cacamba-para-reforma-de-apartamento',
+    title: 'Caçamba para Reforma de Apartamento e Condomínio | Fortera',
+    shortTitle: 'Caçamba para reforma de apartamento',
+    description: 'Organize a locação de caçamba para reforma em apartamento. Confira horários do condomínio, transporte do entulho e o que enviar para cotar por CEP.',
+    readTime: '3 min de leitura',
+    category: 'Planejamento da obra',
+    lastUpdated: 'Atualizado em dezembro de 2026',
+    image: SITE_IMAGES.renovationHouse,
+    intro: 'Antes de marcar a entrega, confirme com a administração do prédio onde a caçamba pode ficar e como o entulho sairá da unidade. Esse planejamento evita que o recipiente chegue antes de a equipe ter acesso ao ponto de colocação.',
+    sections: [
+      { heading: 'Confirme os horários com a administração', paragraphs: ['Peça os horários permitidos para receber o caminhão, movimentar entulho e retirar a caçamba. Combine quem libera a entrada e quem acompanha a retirada. Se houver uso de área pública, consulte as exigências da prefeitura antes de reservar.'] },
+      { heading: 'Organize o trajeto do entulho até a caçamba', paragraphs: ['Verifique o elevador de serviço, as regras de proteção das áreas comuns e a distância até o ponto de descarte. Esclareça no orçamento se você precisa de mão de obra para levar o entulho da unidade até o recipiente.'] },
+      { heading: 'Informe o acesso e os materiais na cotação', paragraphs: ['Envie CEP, data da obra, lista de resíduos e fotos do local de colocação. Informe se o acesso passa por portaria, rampa ou garagem com altura limitada. Combine a capacidade e a retirada com base no material e no cronograma da reforma.'] },
+    ],
+    checklist: ['CEP e ponto de colocação', 'Horários de entrega e retirada', 'Materiais e previsão de geração do entulho'],
+    faq: [{ question: 'Posso cotar antes de confirmar a vaga?', answer: 'Sim. Informe que o ponto de colocação ainda será definido e confirme a viabilidade do acesso antes de marcar a entrega.' }],
+  },
+  {
+    slug: 'troca-e-retirada-de-cacamba',
+    title: 'Troca e Retirada de Caçamba de Entulho | Fortera',
+    shortTitle: 'Troca e retirada da caçamba',
+    description: 'Veja quando pedir troca ou retirada da caçamba, como organizar a coleta por etapas e quais informações passar à equipe pelo WhatsApp.',
+    readTime: '3 min de leitura',
+    category: 'Locação e retirada',
+    lastUpdated: 'Atualizado em dezembro de 2026',
+    image: SITE_IMAGES.delivery,
+    intro: 'Quando o recipiente enche e a obra continua, a troca permite recolher a carga e receber uma caçamba vazia. A retirada encerra o uso daquele recipiente. Combine a janela de coleta com a equipe e mantenha o acesso disponível.',
+    sections: [
+      { heading: 'Peça a troca antes de parar a obra', paragraphs: ['Se ainda há etapas de demolição ou remoção previstas, acompanhe o enchimento e avise a equipe antes de esgotar a capacidade. Confirme na proposta o prazo da locação e as condições aplicáveis à troca semanal.'] },
+      { heading: 'Agende a retirada quando terminar o descarte', paragraphs: ['Informe o endereço do atendimento, a data desejada e se houve mudança no ponto de acesso. Caso o local tenha portaria, confirme quem libera o caminhão na janela combinada.'] },
+      { heading: 'Deixe livre o espaço para a coleta', paragraphs: ['Evite bloquear o acesso com veículos, materiais ou tapumes. Respeite a borda e o limite de carga combinado. Se o entulho exceder a capacidade ou o acesso mudar, mande fotos e combine a coleta com a equipe.'] },
+    ],
+    checklist: ['Identificação do atendimento e endereço', 'Pedido de troca ou retirada final', 'Foto atual e horário de acesso'],
+    faq: [{ question: 'Posso pedir retirada antes do fim do prazo?', answer: 'Fale com o atendimento para agendar a coleta e conferir as condições da proposta para retirada antecipada.' }],
+  },
+  {
     slug: "cacamba-para-troca-de-piso",
     title: "Caçamba para Troca de Piso e Contrapiso | Fortera",
     shortTitle: "Caçamba para troca de piso",

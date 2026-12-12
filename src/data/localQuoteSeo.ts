@@ -9,6 +9,17 @@ type LocalQuote = {
 };
 
 export const LOCAL_QUOTE: Partial<Record<string, LocalQuote>> = {
+  '/aluguel-de-cacamba/sp/bebedouro/': {
+    title: 'Caçamba de Entulho em Bebedouro SP | Fortera',
+    description: 'Consulte aluguel de caçamba de entulho em Bebedouro pelo CEP. Combine capacidade, entrega e retirada para reforma, obra ou descarte por etapas.',
+    heading: 'Como pedir orçamento de caçamba em Bebedouro',
+    details: 'Para reforma em imóvel no Centro, confirme se o ponto escolhido permite receber o caminhão no horário combinado. Para galpão ou obra no Distrito Industrial, identifique a portaria e explique se a carga será apenas de entulho da obra. A equipe confirma a opção disponível para o CEP.',
+    checklist: [
+      'Envie CEP, bairro e uma referência da entrada.',
+      'Liste piso, alvenaria, concreto e outros materiais da reforma separadamente.',
+      'Informe a data em que o entulho estará pronto e se a obra precisará de mais de uma coleta.',
+    ],
+  },
   '/aluguel-de-cacamba/sp/botucatu/': {
     title: 'Aluguel de Caçamba em Botucatu SP | Preço e Orçamento',
     description: 'Consulte o preço de caçamba de entulho em Botucatu. Informe CEP, material e prazo para cotar entrega, retirada e capacidade para sua obra.',
