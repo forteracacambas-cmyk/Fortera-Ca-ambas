@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'fortera-analytics-consent';
 const MEASUREMENT_ID = 'G-Y0X2NE1EX6';
+const ADS_CLICK_PARAMETERS = ['gclid', 'gbraid', 'wbraid'];
 type Choice = 'accepted' | 'rejected';
 declare global {
   interface Window {
@@ -70,8 +71,16 @@ export function AnalyticsConsent({ currentUrl }: { currentUrl: string }) {
       script.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
       document.head.appendChild(script);
     }
-    // Only the route is measured; URL queries and quote fields are not sent.
-    window.gtag('event', 'page_view', { send_to: MEASUREMENT_ID, page_location: window.location.origin + currentUrl.split('?')[0], page_title: document.title });
+    const pageLocation = new URL(window.location.pathname, window.location.origin);
+    const landingParameters = new URLSearchParams(window.location.search);
+    // Retain Google Ads attribution while excluding quote fields and other query parameters.
+    for (const parameter of ADS_CLICK_PARAMETERS) {
+      const clickId = landingParameters.get(parameter);
+      if (clickId && /^[A-Za-z0-9_-]{1,512}$/.test(clickId)) {
+        pageLocation.searchParams.set(parameter, clickId);
+      }
+    }
+    window.gtag('event', 'page_view', { send_to: MEASUREMENT_ID, page_location: pageLocation.href, page_title: document.title });
   }, [choice, ready, currentUrl]);
 
   const save = (value: Choice) => {
